@@ -11,7 +11,11 @@ Python 数据处理课程练习，使用 Python 3.12 和 Jupyter Notebook。作�
 | `EXP02/` | NumPy 数组与抽样、SciPy 数值计算、Matplotlib 绘图和 pandas 统计 |
 | `HW02/` | 字符串与列表、向量与矩阵运算、Vector 类 |
 | `EXP03/` | 正则表达式匹配、分组与替换、BeautifulSoup 解析 HTML |
+| `EXP04/` | 现场验证访问小伙伴的 WSL（SSH + Paramiko 现场检查） |
 | `HW03/` | 半圆定律、生命游戏与 pandas 数据处理 |
+| `HW04/` | 正则表达式练习与 BeautifulSoup 网页气候数据表格提取 |
+| [EXP05](EXP05/20244081107_罗文希_exp05.ipynb) | 使用 psycopg2 连接 PostgreSQL 并执行 SQL 操作 |
+| [HW05](HW05/20244081107_罗文希_hw05.ipynb) | UNIX/Linux 文件分割、行数统计、文本查找与替换、Shell 脚本逐行处理 |
 
 Notebook 使用 `20244081107_罗文希_expXX.ipynb` 或 `20244081107_罗文希_hwXX.ipynb` 命名，放在对应任务目录中。
 
@@ -21,7 +25,13 @@ EXP02 的图表直接内嵌显示，数据在内存中处理。HW02 的矩阵乘
 
 EXP03 的 HTML 示例直接写在 Notebook 中。HW03 的输入文件为 `iris_1122/Iris.csv`。
 
+EXP04 为现场检查实验，按 PDF 要求不提交 ipynb；其唯一代码单元使用 `paramiko` 连接小伙伴的 WSL，需现场填写对方用户名和地址后运行，密码通过 `getpass` 输入。
+
 HW03 的 `iris_1122/Iris.csv` 采用 Kaggle Iris 格式，自带 `Species` 列且没有缺失值。Notebook 读入后保留 `Id` 标识列，按题目给定的两组值更正第 35、38 个数据行（默认索引 34、37），再新增 `Petal.Ratio`、`Sepal.Ratio` 两列，导出 `HW03/iris_corrected.csv`（150行、8列），并按花卉种类完成五项分组统计。
+
+HW04 的第一部分为 12 道正则表达式练习；第二部分用 `requests` 抓取维基百科城市页面，并用 BeautifulSoup 的 `html.parser` 定位气候数据表格、提取行名。实际使用的 URL 为 Harbin、Madison, Wisconsin、Buenos Aires 和 Los Angeles，访问日期为 2026-11-24；同一 URL 在一次运行内缓存解析结果，不保存 HTML 文件。
+
+EXP05 运行时需要可访问的 PostgreSQL 实例及有效的数据库账号。HW05 在 UNIX/Linux 环境下处理《白鲸》英文文本，原文、分割文件、文本处理结果及 Shell 脚本均保存在本地。
 
 ## 开发环境
 
@@ -32,7 +42,7 @@ HW03 的 `iris_1122/Iris.csv` 采用 Kaggle Iris 格式，自带 `Species` 列�
 ```powershell
 conda create -n ALICE python=3.12 pip
 conda activate ALICE
-python -m pip install jupyterlab notebook ipykernel numpy scipy matplotlib pandas beautifulsoup4 scikit-learn
+python -m pip install jupyterlab notebook ipykernel numpy scipy matplotlib pandas requests beautifulsoup4 scikit-learn paramiko psycopg2-binary
 python -m ipykernel install --user --name alice --display-name "Python (ALICE)"
 python -m pip check
 ```
