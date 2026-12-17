@@ -27,6 +27,10 @@
 !/HW03/archive/**
 !/HW03/iris_1122/**
 !/HW03/iris_corrected.csv
+!/HW06/Chinook_Sqlite.sqlite
+!/HW07/*.csv
+/EXP07/data/FashionMNIST/
+/EXP07/runs/
 
 # Exclude generated caches and local settings even inside allowed directories.
 __pycache__/
